@@ -25,4 +25,4 @@ git -C "$eden_dir" apply "$patch_file"
 printf '%s\n' \
   'Eden-X7Pro V2: enabling the presentation preset and the Mali-G720 descriptor-ring adjustment.' \
   'The renderer adjustment activates only on a proprietary ARM Mali-G720 driver with descriptor-buffer support.' \
-  'It adds 8 MiB of bounded host-visible ring capacity; it does not bypass Eden ARM synchronization safeguards.'
+  'It sets the Mali-G720 descriptor ring budget to 3 MiB per frame (8 frames in flight); it does not bypass Eden ARM synchronization safeguards.'
