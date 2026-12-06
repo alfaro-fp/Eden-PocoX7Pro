@@ -52,8 +52,14 @@ jobs:
 
       - name: Fetch Eden and its submodules
         shell: bash
+        env:
+          EDEN_REF: ${{ inputs.eden_ref }}
         run: |
-          git clone --depth 1 --branch "${{ inputs.eden_ref }}" --recurse-submodules \
+          if ! git check-ref-format "refs/heads/$EDEN_REF"; then
+            echo "Invalid Eden ref: $EDEN_REF" >&2
+            exit 1
+          fi
+          git clone --depth 1 --branch "$EDEN_REF" --recurse-submodules \
             https://github.com/eden-emulator/mirror.git eden
 
       - name: Apply the X7Pro V2 source preset
