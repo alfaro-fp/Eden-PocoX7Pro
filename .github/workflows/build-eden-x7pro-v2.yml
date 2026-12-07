@@ -30,19 +30,23 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # The legacy SDK package "tools" was removed from Google's repository.
+          # Install only platform-tools here; the required platform/build-tools/NDK
+          # are installed explicitly in the next step.
+          packages: platform-tools
+          accept-android-sdk-licenses: true
 
       - name: Install Android build components
         shell: bash
         run: |
+          yes | sdkmanager --licenses >/dev/null
           sdkmanager --install \
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0" \
             "cmake;3.22.1" \
             "ndk;27.2.12479018"
-          set +o pipefail
-          yes | sdkmanager --licenses >/dev/null
-          set -o pipefail
 
       - name: Install native build prerequisites
         shell: bash
