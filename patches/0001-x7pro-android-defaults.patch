@@ -1,7 +1,7 @@
 diff --git a/src/android/app/src/main/jni/android_settings.h b/src/android/app/src/main/jni/android_settings.h
 --- a/src/android/app/src/main/jni/android_settings.h
 +++ b/src/android/app/src/main/jni/android_settings.h
-@@ -159,1 +159,4 @@
+@@ -159,5 +159,7 @@
 -        Settings::SwitchableSetting<s32> pipeline_worker_count{linkage, 2, "pipeline_worker_count",
 +        // Eden-X7Pro: four workers are a conservative starting point for the Dimensity 8400-Ultra.
 +        // The Android settings screen still lets the user change this value.
@@ -13,7 +13,7 @@ diff --git a/src/android/app/src/main/jni/android_settings.h b/src/android/app/s
 diff --git a/src/common/settings.h b/src/common/settings.h
 --- a/src/common/settings.h
 +++ b/src/common/settings.h
-@@ -718,1 +718,1 @@
+@@ -718,2 +718,2 @@
 -    SwitchableSetting<bool> use_asynchronous_shaders{linkage, false, "use_asynchronous_shaders",
 +    SwitchableSetting<bool> use_asynchronous_shaders{linkage, true, "use_asynchronous_shaders",
                                                       Category::RendererHacks};
