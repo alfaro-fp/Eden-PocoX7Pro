@@ -42,14 +42,3 @@ diff --git a/src/video_core/renderer_vulkan/vk_descriptor_buffer.h b/src/video_c
      static constexpr VkDeviceSize DESKTOP_FRAME_SIZE = 4 * 1024 * 1024;
  
  public:
-diff --git a/src/common/settings.h b/src/common/settings.h
---- a/src/common/settings.h
-+++ b/src/common/settings.h
-@@ -645,6 +645,6 @@ struct Values {
-     SwitchableSetting<bool> async_presentation{linkage,
- #ifdef __ANDROID__
--                                               false,
-+                                               true,
- #else
-                                                false,
- #endif
